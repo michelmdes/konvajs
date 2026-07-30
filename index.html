@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pupila — Konva Renderer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #1a1a2e;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .toolbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .toolbar h1 {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+    .toolbar button {
+      padding: 6px 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+      color: #e0e0e0;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toolbar button:hover { background: rgba(255,255,255,0.12); }
+    .toolbar button.active {
+      background: rgba(78, 32, 150, 0.5);
+      border-color: rgba(78, 32, 150, 0.8);
+    }
+    #canvas-wrapper {
+      margin-top: 64px;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      transition: transform 0.3s ease;
+    }
+    #canvas-wrapper.fit-viewport {
+      transform-origin: top center;
+    }
+    #canvas-container {
+      box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .status {
+      font-size: 12px;
+      opacity: 0.6;
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>Pupila Konva Renderer</h1>
+    <button id="btn-fit" class="active">Fit</button>
+    <button id="btn-actual">100%</button>
+    <button id="btn-export">Export PNG</button>
+    <span class="status" id="status">Loading...</span>
+  </div>
+  <div id="canvas-wrapper" class="fit-viewport">
+    <div id="canvas-container"></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
