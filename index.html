@@ -10,66 +10,452 @@
       font-family: system-ui, -apple-system, sans-serif;
       background: #1a1a2e;
       color: #e0e0e0;
-      min-height: 100vh;
+      height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      overflow: hidden;
     }
+
+    /* Toolbar */
     .toolbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px 24px;
-      background: rgba(26, 26, 46, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 20px;
+      background: rgba(26, 26, 46, 0.98);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 100;
+      flex-shrink: 0;
     }
     .toolbar h1 {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
-      opacity: 0.7;
+      opacity: 0.6;
     }
     .toolbar button {
-      padding: 6px 14px;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 6px;
-      background: rgba(255,255,255,0.05);
+      padding: 5px 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 5px;
+      background: rgba(255,255,255,0.04);
       color: #e0e0e0;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.15s;
     }
-    .toolbar button:hover { background: rgba(255,255,255,0.12); }
+    .toolbar button:hover { background: rgba(255,255,255,0.1); }
     .toolbar button.active {
       background: rgba(78, 32, 150, 0.5);
-      border-color: rgba(78, 32, 150, 0.8);
+      border-color: rgba(78, 32, 150, 0.7);
     }
-    #canvas-wrapper {
-      margin-top: 64px;
-      padding: 24px;
+    .status { font-size: 11px; opacity: 0.5; margin-left: auto; }
+
+    /* Main layout */
+    .main-layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Canvas area */
+    .canvas-area {
+      flex: 1;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      transition: transform 0.3s ease;
+      padding: 20px;
+      overflow: auto;
+      min-width: 0;
     }
-    #canvas-wrapper.fit-viewport {
-      transform-origin: top center;
-    }
+    .canvas-area.fit-viewport { }
     #canvas-container {
       box-shadow: 0 4px 40px rgba(0,0,0,0.5);
       border-radius: 4px;
       overflow: hidden;
+      flex-shrink: 0;
     }
-    .status {
+
+    /* Animation sidebar */
+    .animation-panel {
+      width: 280px;
+      flex-shrink: 0;
+      background: #16162a;
+      border-left: 1px solid rgba(255,255,255,0.06);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .anim-panel-header {
+      padding: 12px 16px;
       font-size: 12px;
-      opacity: 0.6;
-      margin-left: auto;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.5;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
+    .anim-panel-content {
+      padding: 12px;
+      flex: 1;
+    }
+    .anim-panel-hint {
+      font-size: 12px;
+      opacity: 0.4;
+      text-align: center;
+      padding: 24px 12px;
+    }
+    .anim-panel-node-name {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #a78bfa;
+    }
+    .anim-clip-card {
+      position: relative;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .anim-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: none;
+      border: none;
+      color: #f87171;
+      font-size: 16px;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.15s;
+    }
+    .anim-remove-btn:hover { opacity: 1; }
+    .anim-field {
+      margin-bottom: 8px;
+    }
+    .anim-field label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      opacity: 0.5;
+      margin-bottom: 3px;
+    }
+    .anim-field select {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.05);
+      color: #e0e0e0;
+      font-size: 12px;
+    }
+    .anim-range-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .anim-range-wrapper input[type="range"] {
+      flex: 1;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255,255,255,0.12);
+      border-radius: 2px;
+      outline: none;
+    }
+    .anim-range-wrapper input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #7c3aed;
+      cursor: pointer;
+    }
+    .anim-range-value {
+      font-size: 11px;
+      opacity: 0.6;
+      min-width: 48px;
+      text-align: right;
+    }
+    .anim-add-btn {
+      width: 100%;
+      padding: 8px;
+      border: 1px dashed rgba(255,255,255,0.15);
+      border-radius: 6px;
+      background: none;
+      color: #a78bfa;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .anim-add-btn:hover { background: rgba(124, 58, 237, 0.1); }
+
+    /* Player controls */
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .player-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 5px;
+      background: rgba(255,255,255,0.04);
+      color: #e0e0e0;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .player-btn:hover { background: rgba(255,255,255,0.1); }
+    .player-time {
+      font-size: 11px;
+      font-family: monospace;
+      opacity: 0.6;
+      min-width: 100px;
+    }
+
+    /* Timeline panel (bottom) */
+    .timeline-panel {
+      height: 150px;
+      flex-shrink: 0;
+      background: #12122a;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .timeline-ruler {
+      position: relative;
+      height: 22px;
+      background: rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      flex-shrink: 0;
+      margin-left: 100px;
+    }
+    .ruler-mark {
+      position: absolute;
+      top: 4px;
+      font-size: 9px;
+      opacity: 0.4;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .timeline-track-area {
+      position: relative;
+      flex: 1;
+      overflow-y: auto;
+      margin-left: 100px;
+    }
+    .timeline-tracks {
+      position: relative;
+    }
+    .timeline-track-row {
+      display: flex;
+      align-items: center;
+      height: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .track-label {
+      position: absolute;
+      left: -100px;
+      width: 96px;
+      font-size: 10px;
+      opacity: 0.5;
+      text-align: right;
+      padding-right: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-clips {
+      position: relative;
+      flex: 1;
+      height: 100%;
+    }
+    .track-clip-block {
+      position: absolute;
+      top: 4px;
+      height: 24px;
+      background: rgba(124, 58, 237, 0.35);
+      border: 1px solid rgba(124, 58, 237, 0.6);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+      overflow: hidden;
+    }
+    .track-clip-block span {
+      font-size: 9px;
+      opacity: 0.8;
+      white-space: nowrap;
+    }
+    .track-clip-overlap {
+      background: rgba(248, 113, 113, 0.3);
+      border-color: rgba(248, 113, 113, 0.7);
+    }
+    .timeline-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: #f87171;
+      pointer-events: none;
+      z-index: 10;
+      transition: left 0.03s linear;
+    }
+    .timeline-playhead::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -4px;
+      width: 10px;
+      height: 10px;
+      background: #f87171;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+    }
+
+    /* JSON Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-overlay.hidden { display: none; }
+    .modal {
+      background: #1e1e3a;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      width: 90%;
+      max-width: 700px;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .modal-header h2 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .modal-header button {
+      background: none;
+      border: none;
+      color: #e0e0e0;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.15s;
+    }
+    .modal-header button:hover { opacity: 1; }
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+    .modal-body pre {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #c4b5fd;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      padding: 12px 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .modal-footer button {
+      padding: 7px 16px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+      color: #e0e0e0;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .modal-footer button:hover { background: rgba(255,255,255,0.1); }
+    .modal-footer button.primary {
+      background: rgba(124, 58, 237, 0.4);
+      border-color: rgba(124, 58, 237, 0.6);
+    }
+    .modal-footer button.primary:hover { background: rgba(124, 58, 237, 0.6); }
+
+    /* Export progress */
+    .export-progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .export-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+      border-radius: 3px;
+      transition: width 0.15s ease;
+    }
+    .export-progress-text {
+      font-size: 11px;
+      opacity: 0.6;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Export dropdown */
+    .export-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .export-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 4px;
+      background: #1e1e3a;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      min-width: 140px;
+      z-index: 200;
+      overflow: hidden;
+    }
+    .export-dropdown-menu.hidden { display: none; }
+    .export-dropdown-menu button {
+      display: block;
+      width: 100%;
+      padding: 8px 14px;
+      border: none;
+      background: none;
+      color: #e0e0e0;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .export-dropdown-menu button:hover { background: rgba(124, 58, 237, 0.2); }
   </style>
 </head>
 <body>
@@ -77,12 +463,43 @@
     <h1>Pupila Konva Renderer</h1>
     <button id="btn-fit" class="active">Fit</button>
     <button id="btn-actual">100%</button>
-    <button id="btn-export">Export PNG</button>
+    <div class="export-dropdown">
+      <button id="btn-export">Export ▾</button>
+      <div class="export-dropdown-menu hidden" id="export-menu">
+        <button id="btn-export-png">PNG (Static)</button>
+        <button id="btn-export-webm">WebM Video</button>
+        <button id="btn-export-gif">GIF Animation</button>
+      </div>
+    </div>
+    <button id="btn-export-json">Export JSON</button>
+    <button id="btn-save">Save</button>
+    <div id="player-container"></div>
     <span class="status" id="status">Loading...</span>
   </div>
-  <div id="canvas-wrapper" class="fit-viewport">
-    <div id="canvas-container"></div>
+  <div class="main-layout">
+    <div class="canvas-area fit-viewport" id="canvas-wrapper">
+      <div id="canvas-container"></div>
+    </div>
+    <div id="animation-panel-container"></div>
   </div>
+  <div id="timeline-panel-container"></div>
+
+  <div class="modal-overlay hidden" id="json-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Template JSON</h2>
+        <button id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre id="modal-json-content"></pre>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-copy">Copy</button>
+        <button id="modal-download" class="primary">Download</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

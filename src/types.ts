@@ -1,9 +1,12 @@
+import type { TimelineDefinition } from './animation/types';
+
 export interface Template {
   width: number;
   height: number;
   fontCss: string;
   fontFamilies: string[];
   rootNodes: TemplateNode[];
+  timeline?: TimelineDefinition;
 }
 
 export type TemplateNode = RectNodeDef | ImageNodeDef | PathNodeDef | TextNodeDef;

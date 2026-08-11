@@ -1,2 +1,11 @@
 export { TemplateRenderer } from './renderer/TemplateRenderer';
+export { Timeline } from './animation/Timeline';
+export { AnimationEngine } from './animation/AnimationEngine';
+export { NodeRegistry } from './interaction/NodeRegistry';
+export { SelectionManager } from './interaction/SelectionManager';
+export { FrameCapturer } from './export/FrameCapturer';
+export { VideoExporter } from './export/VideoExporter';
+export { GifExporter } from './export/GifExporter';
 export type { Template, TemplateNode, RectNodeDef, ImageNodeDef, PathNodeDef, TextNodeDef, LinearGradientFill } from './types';
+export type { TimelineDefinition, NodeTimeline, AnimationClip, AnimationPreset, EasingType, PlayDirection } from './animation/types';
+export type { ExportFormat, ExportOptions, ExportProgress, FrameRenderer } from './export/types';

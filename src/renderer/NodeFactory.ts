@@ -10,15 +10,23 @@ export class NodeFactory {
   constructor(private imageLoader: ImageLoader) {}
 
   create(def: TemplateNode): Konva.Shape {
+    let node: Konva.Shape;
     switch (def.kind) {
       case 'rect':
-        return createRect(def);
+        node = createRect(def);
+        break;
       case 'image':
-        return createImage(def, this.imageLoader);
+        node = createImage(def, this.imageLoader);
+        break;
       case 'path':
-        return createPath(def);
+        node = createPath(def);
+        break;
       case 'text':
-        return createText(def);
+        node = createText(def);
+        break;
     }
+    node.id(def.id);
+    node.name(def.name);
+    return node;
   }
 }

@@ -1,0 +1,262 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fontCss": "@font-face { font-family: 'Gooper'; src: url('https://pupila-studio-localenv.s3.amazonaws.com/backoffice/brand/019e2bcd-7dfa-771b-bd8e-aba80a76c951/assets/gooper-regular_bf7ae3d6.woff2') format('woff2'); font-display: swap; }",
+  "fontFamilies": [
+    "Roboto",
+    "Gooper"
+  ],
+  "rootNodes": [
+    {
+      "id": "1805:2305_bg",
+      "name": "frame_background",
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 1920,
+      "visible": true,
+      "locked": true,
+      "kind": "rect",
+      "fill": {
+        "type": "linear",
+        "colorStops": [
+          0.19711539149284363,
+          "#4e2096",
+          0.7836538553237915,
+          "#341466"
+        ],
+        "start": {
+          "x": 0,
+          "y": 960
+        },
+        "end": {
+          "x": 1080,
+          "y": 960
+        }
+      }
+    },
+    {
+      "id": "1869:194",
+      "name": "background",
+      "x": 0,
+      "y": 0,
+      "width": 1080,
+      "height": 1920,
+      "rotation": 2.6718908186452923e-24,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/b05a/2cea/d35de3f48fa5244410144cf88df7230e?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=D9wFzgQ7zocP7Nwz2qjrmIQJMkorCS516U-RI~SNB30InzEx4GpLYOvdZ9IlkxgHF17jQGslDqWZSyRsENkUwCvYEZfSZc-FNj3wM4FX1Yld5TjcCG1u77B6Rpc2VvQRDqvlYILdhcEep1YNo85bB4wVglgndt~lZWhtXuqmc3xk8W8gFBfmFDX0LZAr1eIFQ8fmXnMtB64GyZEswSDYaxrCAMCRXY5NP3MPx3ux0aIBs~ZA7yT6hd6Pn6Fpj79zVQhBY1o5aAiBqwVfKLYGW2mo2wFf8uaVLQQMlRBKl7NFSpaTSJqK8A24bgU7brpQcmUzSVQNJ-1DyhKxEyBT4A__"
+    },
+    {
+      "id": "1914:15",
+      "name": "graphic_2",
+      "x": 166,
+      "y": 890,
+      "width": 738,
+      "height": 872,
+      "visible": true,
+      "locked": false,
+      "kind": "path",
+      "data": "M728.359 2L728.763 2.00488C737.214 2.21906 744 9.13826 744 17.6416V862.359C744 870.997 736.997 878 728.359 878H17.6406C9.00265 878 2.00026 870.997 2 862.359V17.6406C2.00026 9.0025 9.00342 2 17.6416 2H728.359Z",
+      "fill": "#341466",
+      "stroke": "#4e2096",
+      "strokeWidth": 4
+    },
+    {
+      "id": "1871:575",
+      "name": "graphic_3",
+      "x": -128.99998281905573,
+      "y": -90,
+      "width": 395.87115642791105,
+      "height": 395.87115642791105,
+      "rotation": 0.2850138423128564,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/14bc/f114/50dde08edb93e527f3d47277453ad987?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=SQpQ0jevDU0uRpe0W-YNpav~yh~x9ScR~hgfTcKa2VJwzKeHRq5l23bSh1GS6MU60yx8BVxmzzX53VTE7C4X2rYli6HGjsINco5SY1wcqjgVK9YM89LgF8nuE5U~MmpP2TFDmoA7ppNk3BVZi4yYtlUeO1MbZAnHESGvkSyg0EOppY1DnsOcP0~h8geiJjb3GUFhOpxpK1c6MN41ubltVD9YnCHekeFdsupFIJLuwX0aNAMl7OPilJFv8e9zHB3aFWfS4HI3X-ZfbPcxktbkyxnBnUXc6fhtgZKWIwesqnMrnEU24g~VAtApOi~NOrtbCbwkU1UAcRxDqmyYcC5Hng__"
+    },
+    {
+      "id": "1871:574",
+      "name": "graphic_4",
+      "x": 924,
+      "y": 1095.00006532946,
+      "width": 231.35052982197158,
+      "height": 231.3505298219725,
+      "rotation": -0.45184400129535435,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/14bc/f114/50dde08edb93e527f3d47277453ad987?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=SQpQ0jevDU0uRpe0W-YNpav~yh~x9ScR~hgfTcKa2VJwzKeHRq5l23bSh1GS6MU60yx8BVxmzzX53VTE7C4X2rYli6HGjsINco5SY1wcqjgVK9YM89LgF8nuE5U~MmpP2TFDmoA7ppNk3BVZi4yYtlUeO1MbZAnHESGvkSyg0EOppY1DnsOcP0~h8geiJjb3GUFhOpxpK1c6MN41ubltVD9YnCHekeFdsupFIJLuwX0aNAMl7OPilJFv8e9zHB3aFWfS4HI3X-ZfbPcxktbkyxnBnUXc6fhtgZKWIwesqnMrnEU24g~VAtApOi~NOrtbCbwkU1UAcRxDqmyYcC5Hng__"
+    },
+    {
+      "id": "1872:769",
+      "name": "graphic_5",
+      "x": 703,
+      "y": -103.99999528660464,
+      "width": 235.27254865804753,
+      "height": 235.27254865804844,
+      "rotation": -0.06555490366758444,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/a398/daa9/697bacbd8bac0385aedab26dfefe2e6b?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=OJDuo-Iytv10ic9qmPSEUtw-HMPiXzGOD9t-Kx6XImE6Md4eMuXxUdeli3DIsxIQMj0VCDnaR0xPVtcofO6gSQjvIdJaKa~TYOoNBDbqlyis-0Adn3orYPHBmBtWDrILp7MCP5JgHJ7fTYSQjXnlaUaK2jXJSv-VN7ObYmztmdBFYLfHfTy2-BssZigTrtoYc5OBNGgiJBPrKSztL-5NzFkrXtDm2N2VqLVX-yzw8ifMGyLyh-J0X3A6Dk9wQl~Qujvl314R-pjTHvIHSVP2dNBdiPL5jhREgwsqd7LQ8sSYvosSMgHMiMWJ1-eVIb1sY0ES-rKefNcNf8Eeg~6Tgw__"
+    },
+    {
+      "id": "1872:762",
+      "name": "graphic_7",
+      "x": 954,
+      "y": 127.00008568610428,
+      "width": 289.3832259105475,
+      "height": 289.3832259105475,
+      "rotation": -0.026109051807643485,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/729e/a379/4b9c8070575978f8537e169892ecd399?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=bcYmQjLvn96L5mGD~MzgY0JS0QJV-oiLk2xsSTfAd9GLu4ecTUdyiYXwjlMs5yzxnnyw7HJU1Udl-tO1X5nobl~Tovqq00zkxQMfSLdWD3cEs1dw1iBScGZu8YYjOqES5gQlm33yoC3h2iTGfn0yDFfZ8EjUtOvjG5ZJ5FF~cTPT2uhQERaYIRZQTY15It5-KgFW~diPX6NGrWKoCZiZky5~jYJpd7JfBuYm6dcP-29mSHxsmDLNEaUR3yOQq7m6W~XM7hia85axPub7qZ6~q470bq1itPt5bOqyv2BjI0XlgQYzRhXL-HJX4ovs4P-kWhrEm~80S9qHI1oadKtjsg__"
+    },
+    {
+      "id": "1899:110",
+      "name": "image_1",
+      "x": 166,
+      "y": 890,
+      "width": 738,
+      "height": 872,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/07d7/b960/f714a684c4749f2e5fa683a1ab99489d?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=r9Xfc0Yko6en8kx9VwMDdZSlHAI4Xt05lfmPVMFLAR8OKbqAP~~5KbIk159ON1fItzytKxAl1yquAxdJu7fZ4kPN56dAmFU~BNaOGS-KMIz77c7rwl2ScN-zeC89QrZM6tauctEc0wXses0~nWpDZWYtpUVMPrIIFSH-3BM0bSYBR39ujzKG-LumcGAQ19YuybpIqrdb8pR~yTQWfjysPxizf-Cu5~7vbG17T~rLf8pvfefo9zwsbRJ1VfKZOhlERCna7B2Od03995fSFUx5iEQFTLdsEjgwzJpCdxWFAyUC5gtDllKFwcXsPGYsrVka8qdQBnMPqBIvHfK9rJxiJA__"
+    },
+    {
+      "id": "1872:773",
+      "name": "graphic_8",
+      "x": -128.9996136387199,
+      "y": 473,
+      "width": 294.77004044577916,
+      "height": 294.77004044577916,
+      "rotation": 1.2174066530426173,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/158a/864d/ac06236a2c54bcaf25ab00a21aedb7ab?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=FkSpq0cyoRNr8gClqrgivFb25qd6d2p5hP7pQBZ78DPxcz4KBJGTy9BX7AcaWxcWzJ1qSlyCkw5nulYt9FqID5x3sP0XMVf1BjoPNbH97FuWIZt7GuPnHsEo~~x2J~L6BC6oFr9Iq8sCAXK0TniwdCS2rX-hGQyw9Q3shv~nvn~2~6mskh5pTDB1YR2OiGwlbY81XyRIc2yB7nS8zgnxHtCvjzrmcUHjNarhMtTOu57n~GoR5OrxUZ5LjQPLlOuUqfKhCfW-ZDAZxrK3pvymjiwK9Zbi9YojfkKt9Wxe9tXSwV2QgCUhtoPUjUtpdWJu7zuTtwrJvEoqA4RHMFqaKg__"
+    },
+    {
+      "id": "1872:766",
+      "name": "graphic_6",
+      "x": -11.999761627864245,
+      "y": 1597,
+      "width": 308.27620615738215,
+      "height": 269.81776860489754,
+      "rotation": 0.3553485045113443,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/fe7d/c8ea/64d59c1938e1864498fd033510ab235b?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=qjiwObPVwBrB0BrADD1ZeoSFWKa5epvJGT5Am6Z2PW2KfNFv3mKAYQReqoGbwDzwxL1hxn5PSdixzEPxDCmAv0CSh9lJy~CQPT9jrBtojXYRMqCwLrJNFpdgSHyBtVL1-mT~q~UINlQ5CM4C89lcCiJY6Wd~pVLnv1eZUiRZrYHY-Yglajju7SIojhjphc60V98LSDbMkQpydhCcQJPRnvODGtbaBBNM6mtD0rYK-~2GkAAv92mP32SOdVLwZXnD4stoItEZOD9aQB6aXa6ivtYKeiWtWFMnu7tPKoLa-1PExG3DY6679OmHPfJRVC6Ox4wD8cH7aDJpfI8yVhIDfw__"
+    },
+    {
+      "id": "1871:568",
+      "name": "body_text",
+      "x": 180.175,
+      "y": 649,
+      "width": 748.65,
+      "height": 0,
+      "visible": true,
+      "locked": false,
+      "kind": "text",
+      "text": "Desconto aplicado mediante uso do cupom, válido apenas para a primeira compra recorrente.",
+      "fontFamily": "Roboto",
+      "fontSize": 42.5,
+      "fontWeight": 400,
+      "fill": "#f3eee8",
+      "align": "center",
+      "lineHeight": 1.119999964096967
+    },
+    {
+      "id": "1869:216",
+      "name": "headline",
+      "x": 57.825,
+      "y": 312,
+      "width": 953.35,
+      "height": 0,
+      "visible": true,
+      "locked": false,
+      "kind": "text",
+      "text": "Seu pet está pronto para comemorar?",
+      "fontFamily": "Gooper",
+      "fontSize": 80,
+      "fontWeight": 600,
+      "fill": "#f3eee8",
+      "align": "center",
+      "lineHeight": 1.2
+    },
+    {
+      "id": "1869:214",
+      "name": "logo_1",
+      "x": 321,
+      "y": 216,
+      "width": 438,
+      "height": 55,
+      "visible": true,
+      "locked": false,
+      "kind": "image",
+      "src": "https://s3-alpha-sig.figma.com/img/198e/c2c6/386c5bce4d59150b38e13219c9b1233d?Expires=1786320000&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=s5epC4p6YvrQRVqpri0TswtJiLK01CeykJsLezPyzUPtr9MP~dX-yrHtdhXf1iu2ZLAp~46OfY8LzZyX9ioPV7Dw7swDvhi5R-Wp6zYB-O6Mg4klqd933GvoQ9ih3ii4FdcmGYF-ZX1EZkWfRIHgFIHc0T6V~Jd--tkBjvHcV-St-krhhURW1TW-4jFkpAhHXmAvu8hyOy7Pr1o32iLPx3HuEBS3lQi1DpPS5HbIEZhzT7vQEF5T~IEhVwdfVwllrob~Zje4VX0qgAHydGtES1xyY7g7TTeMZs-5DGxyzUgAWZ3DbSql7WHUR2vLXYu7LyfNrlbz7qG0o1fN2xKFIw__"
+    }
+  ],
+  "timeline": {
+    "duration": 3000,
+    "tracks": [
+      {
+        "nodeId": "1869:214",
+        "clips": [
+          {
+            "preset": "fadeIn",
+            "startTime": 0,
+            "duration": 800,
+            "easing": "easeOut",
+            "iterations": 1,
+            "direction": "normal"
+          }
+        ]
+      },
+      {
+        "nodeId": "1869:216",
+        "clips": [
+          {
+            "preset": "fadeIn",
+            "startTime": 400,
+            "duration": 1000,
+            "easing": "easeOut",
+            "iterations": 1,
+            "direction": "normal"
+          }
+        ]
+      },
+      {
+        "nodeId": "1871:568",
+        "clips": [
+          {
+            "preset": "fadeIn",
+            "startTime": 800,
+            "duration": 1000,
+            "easing": "easeInOut",
+            "iterations": 1,
+            "direction": "normal"
+          }
+        ]
+      },
+      {
+        "nodeId": "1899:110",
+        "clips": [
+          {
+            "preset": "scale",
+            "startTime": 1200,
+            "duration": 800,
+            "easing": "easeOut",
+            "iterations": 1,
+            "direction": "normal"
+          }
+        ]
+      }
+    ]
+  }
+}
